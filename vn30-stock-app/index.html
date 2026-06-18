@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VN30 - Bảng Giá Realtime</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-left">
+        <h1>📈 VN30 Bảng Giá Realtime</h1>
+        <div class="market-status">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Đang kết nối...</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="vn30-index" id="vn30Index">
+          <span class="label">VN30-Index</span>
+          <span class="value" id="indexValue">--</span>
+          <span class="change" id="indexChange">--</span>
+        </div>
+        <div class="update-info">
+          Cập nhật: <span id="lastUpdate">--:--:--</span>
+          <button id="refreshBtn" onclick="fetchAllStocks()">⟳ Làm mới</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="summary-bar">
+      <div class="summary-item up">
+        <span class="count" id="upCount">0</span>
+        <span class="label">Tăng</span>
+      </div>
+      <div class="summary-item neutral">
+        <span class="count" id="neutralCount">0</span>
+        <span class="label">Đứng</span>
+      </div>
+      <div class="summary-item down">
+        <span class="count" id="downCount">0</span>
+        <span class="label">Giảm</span>
+      </div>
+      <div class="summary-item ceil">
+        <span class="count" id="ceilCount">0</span>
+        <span class="label">Trần</span>
+      </div>
+      <div class="summary-item floor">
+        <span class="count" id="floorCount">0</span>
+        <span class="label">Sàn</span>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table id="stockTable">
+        <thead>
+          <tr>
+            <th class="sticky-col" onclick="sortTable('ticker')">Mã CK <span class="sort-icon">⇅</span></th>
+            <th onclick="sortTable('close')">Giá Hiện Tại <span class="sort-icon">⇅</span></th>
+            <th onclick="sortTable('change')">+/- <span class="sort-icon">⇅</span></th>
+            <th onclick="sortTable('pctChange')">% Thay Đổi <span class="sort-icon">⇅</span></th>
+            <th onclick="sortTable('open')">Mở Cửa <span class="sort-icon">⇅</span></th>
+            <th onclick="sortTable('high')">Cao Nhất <span class="sort-icon">⇅</span></th>
+            <th onclick="sortTable('low')">Thấp Nhất <span class="sort-icon">⇅</span></th>
+            <th onclick="sortTable('refPrice')">Tham Chiếu <span class="sort-icon">⇅</span></th>
+            <th onclick="sortTable('volume')">Khối Lượng <span class="sort-icon">⇅</span></th>
+            <th onclick="sortTable('value')">Giá Trị (tỷ) <span class="sort-icon">⇅</span></th>
+          </tr>
+        </thead>
+        <tbody id="stockTableBody">
+          <tr>
+            <td colspan="10" class="loading">
+              <div class="spinner"></div>
+              Đang tải dữ liệu...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      <p>Dữ liệu từ TCBS • Cập nhật mỗi 5 giây • Giá đơn vị: nghìn đồng (VNĐ)</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
